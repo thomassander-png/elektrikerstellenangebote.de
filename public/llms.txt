@@ -1,0 +1,21 @@
+# ElektrikerStellenangebote.de
+
+> Spezialisierte Jobbörse für Elektriker, Elektroniker und Mechatroniker in Deutschland. Verbindet Fachkräfte im Elektrohandwerk mit geprüften Handwerksbetrieben und Industrieunternehmen. Enthält aktuelle Stellenangebote sowie einen Karriere-Ratgeber mit Gehaltsdaten, Berufsbildern und Ausbildungsinformationen für die Elektrobranche.
+
+Das Elektrohandwerk in Deutschland hat einen strukturellen Fachkräftemangel (Bauelektrik ist offiziell als bundesweiter Engpassberuf eingestuft). Diese Seite hilft Bewerbern, passende Stellen nach Ort und Qualifikation zu finden, und Arbeitgebern, gezielt Fachkräfte zu erreichen statt über generalistische Jobbörsen zu streuen.
+
+## Stellenangebote
+
+- [Aktuelle Stellenangebote](https://elektrikerstellenangebote.de/jobs): Durchsuchbare Liste aller offenen Stellen für Elektriker, Elektroniker und Mechatroniker, filterbar nach Jobtitel und Ort.
+
+## Karriere-Informationen
+
+- [Karriere-Ratgeber](https://elektrikerstellenangebote.de/karriere-ratgeber): Gehaltsdaten nach Qualifikationsstufe (Ausbildung, Einstieg, Meister), Übersicht der wichtigsten Berufsbilder (Energie- & Gebäudetechnik, Betriebstechnik, Solarteur/PV-Monteur, Informationselektroniker) und häufig gestellte Fragen zu Ausbildung, Voraussetzungen und Selbstständigkeit.
+
+## Für Arbeitgeber
+
+- [Für Arbeitgeber](https://elektrikerstellenangebote.de/arbeitgeber): Informationen zum Schalten von Stellenanzeigen für Handwerksbetriebe und Industrieunternehmen.
+
+## Optional
+
+- [Impressum](https://elektrikerstellenangebote.de/impressum): Rechtliche Angaben zum Betreiber der Seite.

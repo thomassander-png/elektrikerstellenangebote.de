@@ -13,6 +13,7 @@ export interface JobListing {
   salaryRange: string;
   type: JobType;
   postedDate: string;
+  datePostedISO: string;
   description: string;
   tags: string[];
   isPremium?: boolean;
@@ -22,5 +23,3 @@ export interface FaqItem {
   question: string;
   answer: string;
 }
-
-export type ViewState = 'HOME' | 'JOBS' | 'EMPLOYERS' | 'CAREER_GUIDE' | 'IMPRESSUM';

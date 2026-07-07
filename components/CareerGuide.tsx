@@ -1,15 +1,36 @@
 import React from 'react';
-import { TrendingUp, Award, Zap, Book, ShieldCheck, Sun } from 'lucide-react';
+import { TrendingUp, Zap, Book, Sun } from 'lucide-react';
+import Seo from './Seo';
+import { FAQS } from '../constants';
 
 const CareerGuide: React.FC = () => {
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-16">
-      
+      <Seo
+        title="Karriere-Ratgeber für Elektriker | Gehalt, Ausbildung, Zukunft"
+        description="Alles über Gehalt, Weiterbildung und Zukunftschancen im Elektrohandwerk. Der umfassende Ratgeber für Elektroniker-Karrieren in Deutschland."
+        path="/karriere-ratgeber"
+        jsonLd={faqSchema}
+      />
+
       {/* Introduction */}
       <section className="text-center">
         <h1 className="text-4xl font-extrabold text-slate-900 mb-6">Karriere im Elektrohandwerk: Der umfassende Ratgeber</h1>
         <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Warum der Beruf des Elektronikers einer der sichersten und lukrativsten Karrierewege in Deutschland ist. 
+          Warum der Beruf des Elektronikers einer der sichersten und lukrativsten Karrierewege in Deutschland ist.
           Alles über Gehalt, Weiterbildung und Zukunftschancen.
         </p>
       </section>
@@ -47,7 +68,7 @@ const CareerGuide: React.FC = () => {
               <strong>Ideal für:</strong> Allrounder, die gerne auf Baustellen und direkt beim Kunden arbeiten.
             </p>
           </div>
-          
+
           <div className="bg-white p-6 rounded-xl border border-slate-200 hover:border-blue-300 transition-colors">
             <Building className="w-10 h-10 text-blue-500 mb-4" />
             <h3 className="text-xl font-bold text-slate-900 mb-3">Elektroniker für Betriebstechnik</h3>
@@ -72,7 +93,7 @@ const CareerGuide: React.FC = () => {
             <Book className="w-10 h-10 text-indigo-500 mb-4" />
             <h3 className="text-xl font-bold text-slate-900 mb-3">Informationselektroniker</h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Fokus auf Bürosystemtechnik, Sicherheitstechnik (Alarmanlagen) und Telekommunikation. 
+              Fokus auf Bürosystemtechnik, Sicherheitstechnik (Alarmanlagen) und Telekommunikation.
               <br/><br/>
               <strong>Ideal für:</strong> Tüftler mit Feingefühl und IT-Affinität.
             </p>
@@ -83,70 +104,49 @@ const CareerGuide: React.FC = () => {
       {/* Salary Information */}
       <section className="bg-slate-900 text-white rounded-2xl p-8 md:p-12 overflow-hidden relative">
         <div className="relative z-10">
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">Was verdient ein Elektriker?</h2>
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-                <div className="bg-slate-800 p-6 rounded-lg">
-                    <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Ausbildung (1.-4. Jahr)</p>
-                    <p className="text-3xl font-bold text-blue-400">800€ - 1.200€</p>
-                    <p className="text-xs text-slate-500 mt-2">pro Monat</p>
-                </div>
-                <div className="bg-slate-800 p-6 rounded-lg border border-blue-500/30">
-                    <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Einstiegsgehalt</p>
-                    <p className="text-3xl font-bold text-white">2.800€ - 3.500€</p>
-                    <p className="text-xs text-slate-500 mt-2">pro Monat (Brutto)</p>
-                </div>
-                <div className="bg-slate-800 p-6 rounded-lg">
-                    <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Meister / Spezialist</p>
-                    <p className="text-3xl font-bold text-amber-400">4.500€ - 6.000€+</p>
-                    <p className="text-xs text-slate-500 mt-2">pro Monat (Brutto)</p>
-                </div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6">Was verdient ein Elektriker?</h2>
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="bg-slate-800 p-6 rounded-lg">
+              <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Ausbildung (1.-4. Jahr)</p>
+              <p className="text-3xl font-bold text-blue-400">800€ - 1.200€</p>
+              <p className="text-xs text-slate-500 mt-2">pro Monat</p>
             </div>
-            <p className="mt-8 text-sm text-slate-400 max-w-2xl mx-auto text-center">
-                *Hinweis: Gehälter variieren stark je nach Bundesland, Tarifbindung, Unternehmensgröße und Spezialisierung. Angaben sind Schätzwerte basierend auf Marktdaten von 2024.
-            </p>
+            <div className="bg-slate-800 p-6 rounded-lg border border-blue-500/30">
+              <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Einstiegsgehalt</p>
+              <p className="text-3xl font-bold text-white">2.800€ - 3.500€</p>
+              <p className="text-xs text-slate-500 mt-2">pro Monat (Brutto)</p>
+            </div>
+            <div className="bg-slate-800 p-6 rounded-lg">
+              <p className="text-slate-400 text-sm mb-2 uppercase tracking-wide">Meister / Spezialist</p>
+              <p className="text-3xl font-bold text-amber-400">4.500€ - 6.000€+</p>
+              <p className="text-xs text-slate-500 mt-2">pro Monat (Brutto)</p>
+            </div>
+          </div>
+          <p className="mt-8 text-sm text-slate-400 max-w-2xl mx-auto text-center">
+            *Hinweis: Gehälter variieren stark je nach Bundesland, Tarifbindung, Unternehmensgröße und Spezialisierung. Angaben sind Schätzwerte basierend auf Marktdaten von 2024.
+          </p>
         </div>
-        {/* Abstract shapes for background */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-y-1/2 -translate-x-1/2"></div>
       </section>
 
-      {/* FAQ for SEO schema mapping */}
+      {/* FAQ for SEO/GEO schema mapping */}
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-6">Häufig gestellte Fragen (FAQ)</h2>
         <div className="space-y-4">
-            <details className="group bg-white rounded-lg border border-slate-200 open:border-blue-200">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-900">
-                    <span>Wie lange dauert die Ausbildung zum Elektriker?</span>
-                    <span className="transition group-open:rotate-180">
-                        <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                    </span>
-                </summary>
-                <div className="group-open:animate-fadeIn p-4 pt-0 text-slate-600">
-                    Die reguläre Ausbildungszeit beträgt 3,5 Jahre. Bei besonders guten Leistungen in der Berufsschule und im Betrieb kann die Ausbildung auf 3 oder sogar 2,5 Jahre verkürzt werden.
-                </div>
+          {FAQS.map(faq => (
+            <details key={faq.question} className="group bg-white rounded-lg border border-slate-200 open:border-blue-200">
+              <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-900">
+                <span>{faq.question}</span>
+                <span className="transition group-open:rotate-180">
+                  <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                </span>
+              </summary>
+              <div className="group-open:animate-fadeIn p-4 pt-0 text-slate-600">
+                {faq.answer}
+              </div>
             </details>
-            <details className="group bg-white rounded-lg border border-slate-200 open:border-blue-200">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-900">
-                    <span>Brauche ich Abitur um Elektriker zu werden?</span>
-                    <span className="transition group-open:rotate-180">
-                        <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                    </span>
-                </summary>
-                <div className="group-open:animate-fadeIn p-4 pt-0 text-slate-600">
-                    Nein, rechtlich ist kein bestimmter Schulabschluss vorgeschrieben. Die meisten Betriebe stellen Azubis mit einem qualifizierten Hauptschulabschluss oder der Mittleren Reife (Realschulabschluss) ein. Wichtiger als das Zeugnis ist oft technisches Verständnis und Motivation.
-                </div>
-            </details>
-             <details className="group bg-white rounded-lg border border-slate-200 open:border-blue-200">
-                <summary className="flex cursor-pointer items-center justify-between p-4 font-medium text-slate-900">
-                    <span>Kann ich mich als Elektriker selbstständig machen?</span>
-                    <span className="transition group-open:rotate-180">
-                        <svg fill="none" height="24" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
-                    </span>
-                </summary>
-                <div className="group-open:animate-fadeIn p-4 pt-0 text-slate-600">
-                    Ja, das Elektrohandwerk ist ein zulassungspflichtiges Handwerk (Anlage A der Handwerksordnung). Das bedeutet: Um dich selbstständig zu machen und in die Handwerksrolle eingetragen zu werden, benötigst du in der Regel den Meisterbrief (Meistertitel). Alternativ ist dies auch mit einem Ingenieursstudium oder unter bestimmten Voraussetzungen mit langjähriger Berufserfahrung (Altgesellenregelung) möglich.
-                </div>
-            </details>
+          ))}
         </div>
       </section>
 
