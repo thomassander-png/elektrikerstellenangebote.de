@@ -1,8 +1,14 @@
 import React from 'react';
+import Seo from './Seo';
 
 const Impressum: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16 text-slate-800">
+      <Seo
+        title="Impressum | ElektrikerStellenangebote.de"
+        description="Impressum und rechtliche Angaben von ElektrikerStellenangebote.de."
+        path="/impressum"
+      />
       <h1 className="text-3xl font-bold mb-8 border-b pb-4">Impressum</h1>
       
       <div className="space-y-6">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, Euro, Clock, Building, CheckCircle } from 'lucide-react';
 import { JobListing } from '../types';
 
@@ -20,14 +21,16 @@ const JobCard: React.FC<JobCardProps> = ({ job, onApply }) => {
             )}
             <span className="text-slate-500 text-xs font-medium">{job.postedDate}</span>
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-1 group-hover:text-blue-600 cursor-pointer">
-            {job.title}
-          </h3>
+          <Link to={`/jobs/${job.id}`}>
+            <h3 className="text-xl font-bold text-slate-900 mb-1 hover:text-blue-600 cursor-pointer">
+              {job.title}
+            </h3>
+          </Link>
           <div className="flex items-center text-slate-600 mb-4 font-medium">
             <Building className="w-4 h-4 mr-1.5" />
             {job.company}
           </div>
-          
+
           <div className="flex flex-wrap gap-y-2 gap-x-4 mb-4 text-sm text-slate-500">
             <div className="flex items-center bg-slate-50 px-3 py-1 rounded-md">
               <MapPin className="w-4 h-4 mr-1.5 text-blue-500" />
@@ -42,7 +45,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, onApply }) => {
               {job.type}
             </div>
           </div>
-          
+
           <div className="flex flex-wrap gap-2 mb-4">
             {job.tags.map(tag => (
               <span key={tag} className="text-xs text-slate-500 border border-slate-200 px-2 py-1 rounded-full">
@@ -53,15 +56,18 @@ const JobCard: React.FC<JobCardProps> = ({ job, onApply }) => {
         </div>
 
         <div className="flex flex-col gap-3 min-w-[140px]">
-          <button 
+          <button
             onClick={() => onApply(job.id)}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors text-center shadow-sm"
           >
             Bewerben
           </button>
-          <button className="w-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-medium py-2.5 px-4 rounded-lg transition-colors text-center text-sm">
-            Merken
-          </button>
+          <Link
+            to={`/jobs/${job.id}`}
+            className="w-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-medium py-2.5 px-4 rounded-lg transition-colors text-center text-sm"
+          >
+            Details
+          </Link>
         </div>
       </div>
     </div>
