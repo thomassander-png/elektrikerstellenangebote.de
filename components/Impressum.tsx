@@ -13,11 +13,11 @@ const Impressum: React.FC = () => {
       
       <div className="space-y-6">
         <section>
-          <h2 className="text-xl font-semibold mb-2">Angaben gemäß § 5 TMG</h2>
+          <h2 className="text-xl font-semibold mb-2">Angaben gemäß § 5 DDG</h2>
           <p>
-            ElektrikerStellenangebote.de<br />
-            Musterstraße 123<br />
-            12345 Musterstadt<br />
+            track by track GmbH<br />
+            Schliemannstr. 23<br />
+            10437 Berlin<br />
             Deutschland
           </p>
         </section>
@@ -25,15 +25,17 @@ const Impressum: React.FC = () => {
         <section>
           <h2 className="text-xl font-semibold mb-2">Kontakt</h2>
           <p>
-            Telefon: +49 (0) 123 445566<br />
-            E-Mail: info@elektrikerstellenangebote.de
+            Telefon: 030403665430<br />
+            Telefax: 030403665450<br />
+            E-Mail: info@famefact.com<br />
+            DUNS-Nummer: 34-024-8055
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold mb-2">Vertreten durch</h2>
           <p>
-            Geschäftsführer: Max Mustermann
+            Tobias Sander
           </p>
         </section>
 
@@ -41,8 +43,8 @@ const Impressum: React.FC = () => {
             <h2 className="text-xl font-semibold mb-2">Registereintrag</h2>
             <p>
                 Eintragung im Handelsregister.<br/>
-                Registergericht: Amtsgericht Musterstadt<br/>
-                Registernummer: HRB 12345
+                Registergericht: Amtsgericht Berlin-Charlottenburg<br/>
+                Registernummer: HRB 129805 B
             </p>
         </section>
 
@@ -50,16 +52,16 @@ const Impressum: React.FC = () => {
           <h2 className="text-xl font-semibold mb-2">Umsatzsteuer-ID</h2>
           <p>
             Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-            DE123456789
+            DE814954842
           </p>
         </section>
 
         <section>
             <h2 className="text-xl font-semibold mb-2">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
             <p>
-                Max Mustermann<br/>
-                Musterstraße 123<br/>
-                12345 Musterstadt
+                Tobias Sander<br/>
+                Schliemannstr. 23<br/>
+                10437 Berlin
             </p>
         </section>
 
