@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
         }
       },
       ssgOptions: {
+        dirStyle: 'nested',
         includedRoutes: (paths) => [
           ...paths,
           ...MOCK_JOBS.map(job => `/jobs/${job.id}`),
