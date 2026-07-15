@@ -9,6 +9,31 @@ const handleApply = (id: string) => {
   alert(`Bewerbungsprozess für Job-ID ${id} würde hier starten.`);
 };
 
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'ElektrikerStellenangebote.de',
+  url: 'https://elektrikerstellenangebote.de',
+  description: 'Spezialisierte Jobbörse für Elektriker, Elektroniker und Mechatroniker in Deutschland.',
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'track by track GmbH',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Schliemannstr. 23',
+    addressLocality: 'Berlin',
+    postalCode: '10437',
+    addressCountry: 'DE',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: '+49-30-403665430',
+    email: 'info@famefact.com',
+  },
+};
+
 const Home: React.FC = () => {
   return (
     <>
@@ -16,6 +41,7 @@ const Home: React.FC = () => {
         title="Elektriker Jobs & Stellenangebote | Karriere im Handwerk"
         description="Finden Sie die besten Jobs als Elektriker, Elektroniker und Mechatroniker. Stellenangebote in Ihrer Region. Ratgeber für Ausbildung, Gehalt und Weiterbildung."
         path="/"
+        jsonLd={organizationSchema}
       />
       {/* Hero Section */}
       <div className="relative bg-slate-900 text-white overflow-hidden">

@@ -23,7 +23,7 @@ const JobDetail: React.FC = () => {
 
   const salary = parseSalaryRange(job.salaryRange);
 
-  const jobPostingSchema = {
+  const jobPostingSchema = job.isExample ? undefined : {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: job.title,
@@ -71,6 +71,11 @@ const JobDetail: React.FC = () => {
         </Link>
 
         <div className="bg-white rounded-xl p-8 border border-slate-200 shadow-sm">
+          {job.isExample && (
+            <div className="bg-slate-100 border border-slate-200 text-slate-600 text-sm rounded-lg px-4 py-3 mb-6">
+              Dies ist eine Beispiel-Anzeige zur Veranschaulichung. Die genannte Firma und Stelle sind nicht real.
+            </div>
+          )}
           <span className="text-slate-500 text-xs font-medium">{job.postedDate}</span>
           <h1 className="text-3xl font-bold text-slate-900 mt-2 mb-4">{job.title}</h1>
 

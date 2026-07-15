@@ -17,6 +17,7 @@ export interface JobListing {
   description: string;
   tags: string[];
   isPremium?: boolean;
+  isExample?: boolean;
 }
 
 export interface FaqItem {
