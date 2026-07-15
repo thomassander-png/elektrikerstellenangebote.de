@@ -34,6 +34,21 @@ const organizationSchema = {
   },
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ElektrikerStellenangebote.de',
+  url: 'https://elektrikerstellenangebote.de',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: 'https://elektrikerstellenangebote.de/jobs?q={search_term_string}',
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
 const Home: React.FC = () => {
   return (
     <>
@@ -41,14 +56,14 @@ const Home: React.FC = () => {
         title="Elektriker Jobs & Stellenangebote | Karriere im Handwerk"
         description="Finden Sie die besten Jobs als Elektriker, Elektroniker und Mechatroniker. Stellenangebote in Ihrer Region. Ratgeber für Ausbildung, Gehalt und Weiterbildung."
         path="/"
-        jsonLd={organizationSchema}
+        jsonLd={[organizationSchema, websiteSchema]}
       />
       {/* Hero Section */}
       <div className="relative bg-slate-900 text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://picsum.photos/1920/1080?grayscale&blur=2"
-            alt="Elektriker bei der Arbeit"
+            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=80&auto=format&fit=crop"
+            alt="Elektriker installiert Verkabelung mit Schutzhelm"
             className="w-full h-full object-cover opacity-20"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent"></div>
@@ -169,8 +184,8 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <img
-              src="https://picsum.photos/800/600?grayscale"
-              alt="Elektriker plant Installation"
+              src="https://images.unsplash.com/photo-1635335874521-7987db781153?w=800&q=80&auto=format&fit=crop"
+              alt="Elektrische Verkabelung an einem Verteilerkasten"
               className="rounded-xl shadow-2xl"
             />
           </div>

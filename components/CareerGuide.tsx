@@ -17,13 +17,22 @@ const CareerGuide: React.FC = () => {
     })),
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://elektrikerstellenangebote.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Karriere-Ratgeber', item: 'https://elektrikerstellenangebote.de/karriere-ratgeber' },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-16">
       <Seo
         title="Karriere-Ratgeber für Elektriker | Gehalt, Ausbildung, Zukunft"
         description="Alles über Gehalt, Weiterbildung und Zukunftschancen im Elektrohandwerk. Der umfassende Ratgeber für Elektroniker-Karrieren in Deutschland."
         path="/karriere-ratgeber"
-        jsonLd={faqSchema}
+        jsonLd={[faqSchema, breadcrumbSchema]}
       />
 
       {/* Introduction */}
@@ -128,6 +137,36 @@ const CareerGuide: React.FC = () => {
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-y-1/2 -translate-x-1/2"></div>
+      </section>
+
+      {/* Market data section for GEO/authority */}
+      <section className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+        <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+          <TrendingUp className="w-6 h-6 text-blue-600 mr-2" />
+          Fachkräftemangel im Elektrohandwerk: Die Zahlen
+        </h2>
+        <div className="prose prose-slate max-w-none text-slate-700">
+          <p className="mb-4">
+            Die Bauelektrik ist von der Bundesagentur für Arbeit offiziell als bundesweiter <strong>Engpassberuf</strong> eingestuft
+            (Engpasswert 2,7 von 3,0) – einer der höchsten Werte aller Handwerksberufe. Auch auf Meister- und Technikerebene
+            gilt die Elektrotechnik separat als Engpassbereich (2,2 von 3,0).
+          </p>
+          <p className="mb-4">
+            2026 gibt es bundesweit rund <strong>65.300 offene Stellen</strong> in den Elektrohandwerken. Der Rückgang seit dem
+            Höchststand von 2023 (96.600 Stellen) betrifft dabei überwiegend gering qualifizierte Positionen: Hilfskräfte-Stellen
+            sind um über die Hälfte zurückgegangen, während die Nachfrage nach Meistern und Facharbeitern nahezu stabil bleibt –
+            qualifizierte Fachkräfte werden also relativ gesehen noch knapper.
+          </p>
+          <p className="mb-4">
+            Regional gibt es deutliche Unterschiede: Elektroniker verdienen in Stuttgart im Schnitt rund 44.700 € im Jahr,
+            in Berlin rund 38.300 € und in Bochum rund 38.600 € – Süddeutschland und Industrieregionen zahlen spürbar mehr.
+            Im Photovoltaik-Handwerk berichten 82 % der befragten Installationsbetriebe in Baden-Württemberg von akutem
+            Fachkräftemangel.
+          </p>
+          <p className="text-xs text-slate-400 mt-6">
+            Quellen: Bundesagentur für Arbeit (Engpassanalyse 2024), ZVEH/elektrowirtschaft.de, StepStone Gehaltsdaten, photovoltaik-bw.de.
+          </p>
+        </div>
       </section>
 
       {/* FAQ for SEO/GEO schema mapping */}
