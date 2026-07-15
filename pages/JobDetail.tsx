@@ -28,6 +28,11 @@ const JobDetail: React.FC = () => {
     '@type': 'JobPosting',
     title: job.title,
     description: job.description,
+    identifier: {
+      '@type': 'PropertyValue',
+      name: job.company,
+      value: job.id,
+    },
     datePosted: job.datePostedISO,
     validThrough: addDaysISO(job.datePostedISO, 30),
     employmentType: EMPLOYMENT_TYPE_MAP[job.type],
@@ -57,13 +62,25 @@ const JobDetail: React.FC = () => {
     } : {}),
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://elektrikerstellenangebote.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Stellenangebote', item: 'https://elektrikerstellenangebote.de/jobs' },
+      { '@type': 'ListItem', position: 3, name: job.title, item: `https://elektrikerstellenangebote.de/jobs/${job.id}` },
+    ],
+  };
+
+  const jsonLd = jobPostingSchema ? [jobPostingSchema, breadcrumbSchema] : [breadcrumbSchema];
+
   return (
     <div className="bg-slate-50 min-h-screen py-12">
       <Seo
         title={`${job.title} bei ${job.company} | ElektrikerStellenangebote.de`}
         description={job.description}
         path={`/jobs/${job.id}`}
-        jsonLd={jobPostingSchema}
+        jsonLd={jsonLd}
       />
       <div className="max-w-3xl mx-auto px-4">
         <Link to="/jobs" className="inline-flex items-center text-blue-600 font-medium mb-6 hover:underline">
