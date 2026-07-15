@@ -14,6 +14,11 @@ const JobCard: React.FC<JobCardProps> = ({ job, onApply }) => {
       <div className="flex flex-col md:flex-row justify-between md:items-start gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
+            {job.isExample && (
+              <span className="bg-slate-200 text-slate-600 text-xs px-2 py-0.5 rounded-full font-semibold">
+                Beispiel-Anzeige
+              </span>
+            )}
             {job.isPremium && (
               <span className="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-semibold flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" /> Top Job

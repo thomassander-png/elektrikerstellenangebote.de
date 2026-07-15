@@ -12,7 +12,8 @@ export const MOCK_JOBS: JobListing[] = [
     datePostedISO: '2026-07-05',
     description: 'Wir suchen einen erfahrenen Elektroniker für Großprojekte im Berliner Raum. Firmenwagen inklusive.',
     tags: ['Gebäudetechnik', 'Montage', 'Kundendienst'],
-    isPremium: true
+    isPremium: true,
+    isExample: true
   },
   {
     id: '2',
@@ -25,7 +26,8 @@ export const MOCK_JOBS: JobListing[] = [
     datePostedISO: '2026-07-07',
     description: 'Leiten Sie unser Team von 10 Technikern. Planung, Überwachung und Abnahme von Industrieanlagen.',
     tags: ['Führungsposition', 'Industrie', 'Planung'],
-    isPremium: true
+    isPremium: true,
+    isExample: true
   },
   {
     id: '3',
@@ -38,7 +40,8 @@ export const MOCK_JOBS: JobListing[] = [
     datePostedISO: '2026-06-30',
     description: 'Starte deine Karriere bei einem Traditionsunternehmen. Wir bieten Übernahmegarantie bei guten Leistungen.',
     tags: ['Ausbildung', 'Handwerk', 'Zukunft'],
-    isPremium: false
+    isPremium: false,
+    isExample: true
   },
   {
     id: '4',
@@ -51,7 +54,8 @@ export const MOCK_JOBS: JobListing[] = [
     datePostedISO: '2026-07-04',
     description: 'Arbeiten wo andere Urlaub machen – oder auf hoher See. Höhentauglichkeit erforderlich.',
     tags: ['Erneuerbare Energien', 'Montage', 'Reisebereitschaft'],
-    isPremium: false
+    isPremium: false,
+    isExample: true
   },
   {
     id: '5',
@@ -64,7 +68,8 @@ export const MOCK_JOBS: JobListing[] = [
     datePostedISO: '2026-07-02',
     description: 'Unterstützung unserer Fachkräfte bei der Kabelverlegung und Schlitzarbeiten. Keine Vorkenntnisse nötig.',
     tags: ['Quereinstieg', 'Bau', 'Baustelle'],
-    isPremium: false
+    isPremium: false,
+    isExample: true
   }
 ];
 
